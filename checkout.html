@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F1B2E">
+  <title>إتمام الطلب | Marketer’s Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-page="checkout">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Marketer’s Store"><img src="images/logo.png" alt="" onerror="this.hidden=true"><span dir="ltr"><b>Marketer’s</b> <em>Store</em></span></a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="القائمة الرئيسية"><a href="index.html" data-nav="home">الرئيسية</a><a href="books.html" data-nav="books">الكتب</a><a href="products.html" data-nav="products">المنتجات</a><a href="about.html" data-nav="about">من نحن</a><a href="contact.html" data-nav="contact">تواصل معنا</a></nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg></button>
+        <button class="icon-button cart-toggle" type="button" aria-label="فتح السلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-badge" hidden>0</span></button>
+      </div>
+      <form class="search-panel" role="search"><label class="visually-hidden" for="site-search">ابحث في الكتب والمنتجات</label><input id="site-search" type="search" placeholder="ابحث في الكتب والمنتجات"><button type="submit">بحث</button></form>
+    </div>
+  </header>
+  <main class="checkout-main section-shell">
+    <div class="section-heading"><div><span class="eyebrow">خطوة واحدة تفصلك عن طلبك</span><h1>إتمام الطلب</h1></div></div>
+    <div id="checkout-error" class="form-message" role="alert" hidden></div>
+    <section class="order-confirmation" id="order-confirmation" hidden aria-live="polite"></section>
+    <div class="checkout-layout" id="checkout-layout">
+      <form id="checkout-form" class="checkout-form">
+        <h2>بيانات التوصيل</h2>
+        <label>الاسم الكامل<input name="full_name" autocomplete="name" required minlength="3" maxlength="120"></label>
+        <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>رقم الهاتف<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 ()-]{8,20}" maxlength="20"></label>
+        <label>المحافظة<select name="governorate" required><option value="">اختر المحافظة</option><option>عمان</option><option>إربد</option><option>الزرقاء</option><option>البلقاء</option><option>المفرق</option><option>جرش</option><option>عجلون</option><option>مادبا</option><option>الكرك</option><option>الطفيلة</option><option>معان</option><option>العقبة</option></select></label>
+        <label class="full-width">العنوان بالتفصيل<textarea name="address" autocomplete="street-address" rows="3" required minlength="8" maxlength="500"></textarea></label>
+        <fieldset class="payment-choice"><legend>طريقة الدفع</legend><label class="visa-choice"><input type="radio" name="payment_method" value="visa_simulation" checked><span>Visa</span><small>لم يتم خصم أي مبلغ</small></label><p>لن نطلب بيانات البطاقة ولن يتم خصم أي مبلغ.</p><label class="visa-choice cash-choice"><input type="radio" name="payment_method" value="cash_on_delivery"><span>الدفع عند الاستلام</span></label></fieldset>
+        <button class="primary-button submit-order" type="submit">تأكيد الطلب</button>
+        <p class="security-note">لن يتم طلب بيانات بطاقتك أو خصم أي مبلغ.</p>
+        <section class="account-panel" aria-labelledby="account-heading">
+          <h2 id="account-heading">حسابك وطلباتك</h2>
+          <p class="account-status" aria-live="polite">يمكنك إتمام الشراء كضيف، أو تسجيل الدخول لمتابعة طلباتك.</p>
+          <div class="account-fields"><label>البريد الإلكتروني<input id="auth-email" type="email" autocomplete="email"></label><label id="auth-password-label">كلمة المرور<input id="auth-password" type="password" autocomplete="current-password" minlength="8"></label></div>
+          <div class="account-actions"><button type="button" data-auth="signup">إنشاء حساب</button><button type="button" data-auth="login">تسجيل الدخول</button><button type="button" data-auth="reset">إعادة تعيين كلمة المرور</button><button type="button" data-auth="update" hidden>حفظ كلمة المرور الجديدة</button><button type="button" data-auth="logout" hidden>تسجيل الخروج</button></div>
+          <div class="order-history" hidden><h3>طلباتي</h3><ul></ul></div>
+        </section>
+      </form>
+      <aside class="checkout-summary"><h2>ملخص الطلب</h2><div id="checkout-items" class="checkout-items"></div><div class="checkout-totals"><div><span>المجموع الفرعي</span><strong data-subtotal></strong></div><div><span>التوصيل</span><strong data-delivery>JOD 2.50</strong></div><div class="grand-total"><span>الإجمالي</span><strong data-total></strong></div></div><a class="whatsapp-link checkout-whatsapp" target="_blank" rel="noopener noreferrer">إتمام الطلب عبر واتساب</a></aside>
+    </div>
+    <section class="invoice" id="invoice" hidden></section>
+  </main>
+  <footer class="site-footer"><div class="section-shell footer-inner"><a class="brand footer-brand" href="index.html"><span dir="ltr"><b>Marketer’s</b> <em>Store</em></span></a><p>وجهتك لعالم التسويق.</p><span>© <span data-year></span> Marketer’s Store</span></div></footer>
+  <aside class="cart-drawer" aria-hidden="true" aria-label="سلة التسوق"><div class="drawer-backdrop" data-close-cart></div><div class="drawer-panel"><div class="drawer-heading"><h2>سلة التسوق</h2><button class="drawer-close" type="button" aria-label="إغلاق السلة">×</button></div><div class="cart-lines"></div><div class="cart-empty">سلتك فارغة حاليًا</div><div class="cart-summary"><div class="cart-total"><span>المجموع</span><strong></strong></div><a class="checkout-link" href="checkout.html">متابعة إلى إتمام الطلب</a><a class="whatsapp-link" target="_blank" rel="noopener noreferrer">إتمام الطلب عبر واتساب</a></div></div></aside>
+  <div class="toast" role="status" aria-live="polite">تمت الإضافة إلى السلة</div>
+</body>
+</html>
